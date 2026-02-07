@@ -1,0 +1,641 @@
+< NF!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Soda Product Details</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap"
+      rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#F40009",
+              "background-light": "#F8F9FA",
+              "background-dark": "#0F0F0F",
+              "surface-light": "#FFFFFF",
+              "surface-dark": "#1A1A1A",
+            },
+            fontFamily: {
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .blur-backdrop {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      body {
+        min-height: 100vh;
+      }
+    </style>
+
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex justify-center items-center">
+    <main class="relative w-full bg-background-light dark:bg-background-dark overflow-x-hidden pt-20">
+      <!-- Sticky Navigation Bar -->
+      <nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl z-[100] transition-all duration-500"
+        id="main-nav">
+        <div
+          class="bg-white/70 dark:bg-black/70 blur-backdrop border border-white/20 dark:border-white/10 rounded-full px-6 py-3 flex items-center justify-between shadow-2xl transition-all duration-500"
+          id="nav-content">
+          <a href="code.html" class="flex items-center gap-2 group">
+            <div
+              class="w-8 h-8 bg-primary rounded-full flex items-center justify-center group-hover:rotate-[360deg] transition-transform duration-700">
+              <span class="material-icons-outlined text-white text-sm">refresh</span>
+            </div>
+            <span
+              class="text-lg font-black italic tracking-tighter uppercase group-hover:text-primary transition-colors">Coca-Cola</span>
+          </a>
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#products"
+              class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors">Products</a>
+            <a href="#heritage"
+              class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors">Heritage</a>
+            <a href="#sustainability"
+              class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors">Impact</a>
+            <a href="#mixology"
+              class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors">Mixology</a>
+            <a href="#faq"
+              class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors">FAQ</a>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleDarkMode()"
+              class="p-2 hover:bg-slate-100 dark:hover:bg-white/10 rounded-full transition-colors">
+              <span class="material-icons-outlined text-xl dark:hidden">dark_mode</span>
+              <span class="material-icons-outlined text-xl hidden dark:block">light_mode</span>
+            </button>
+            <div class="w-px h-4 bg-slate-200 dark:bg-white/10 hidden md:block"></div>
+            <button onclick="showToast('Feature coming soon!')"
+              class="bg-primary text-white p-2 rounded-full hover:scale-105 transition-transform">
+              <span class="material-icons-outlined text-xl">shopping_bag</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <div class="relative w-full h-screen overflow-hidden flex flex-col">
+
+
+        <div class="relative flex-1 w-full overflow-hidden">
+          <img alt="Coca-Cola Classic full screen" class="w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9il_Ltgdek6BO23NZAZTJR6iZNfCPOytVyduxNQXIRysMib26lyjSVaWTHcamry9WzvxtUGTUVxxz_VH-de2eERqINqOfNseL2HYLO5zNk3TS-imER2hmbo8YeZkiNVer384ImFT5ikMe6Uabi5g1TqWKVDGYoRV2K54KzswwEqrSsP4WaagiI_fYfYm9pTzu5VvSNBHkA5NLb3c0fBx3Q5T-mPuRgG_mB73CKaivDZ5zMt9MyHUPn5QkUe5p0hbm4r48K7EBmLu7" />
+
+          <!-- Coca-Cola Branding Overlay (Full Screen Hero) -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+            <div class="transform -rotate-12" style="perspective: 1000px;">
+              <span class="text-white text-[10rem] md:text-[18rem] font-black tracking-tighter italic select-none"
+                style="
+                    mix-blend-mode: overlay;
+                    opacity: 0.95;
+                    filter: contrast(1.1) brightness(1.2) blur(0.2px);
+                    transform: rotateY(-15deg);
+                    text-shadow: 1px 1px 0px rgba(255,255,255,0.4), -1px -1px 0px rgba(0,0,0,0.2);
+                    letter-spacing: -0.05em;
+                  ">COCACOLA</span>
+            </div>
+          </div>
+
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent">
+          </div>
+
+          <div
+            class="absolute bottom-12 left-1/2 -translate-x-1/2 bg-primary/90 text-white px-8 py-3 rounded-full text-sm font-bold tracking-[0.2em] uppercase flex items-center gap-3 shadow-2xl backdrop-blur-md">
+            <span class="material-icons-outlined text-lg">wb_sunny</span>
+            Coca-Cola Classic
+          </div>
+        </div>
+      </div>
+
+      <!-- Lifestyle Section -->
+      <div class="relative w-full py-24 md:py-32 bg-white dark:bg-zinc-950 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <div class="relative group">
+            <div
+              class="absolute -inset-4 bg-primary/10 rounded-[3rem] blur-2xl group-hover:bg-primary/20 transition-all duration-700">
+            </div>
+            <img alt="People enjoying Coca-Cola together"
+              class="relative w-full h-[600px] object-cover rounded-[2.5rem] shadow-2xl animate-in fade-in zoom-in duration-1000"
+              src="Gemini_Generated_Image_uxe8deuxe8deuxe8.png" />
+            <div class="absolute inset-0 rounded-[2.5rem] ring-1 ring-inset ring-black/10 dark:ring-white/10"></div>
+          </div>
+
+          <div class="flex flex-col space-y-8 animate-in fade-in slide-in-from-right-12 duration-1000 delay-300">
+            <h2 class="text-5xl md:text-7xl font-black text-primary italic uppercase tracking-tighter leading-none">
+              Real Magic<br />
+              <span class="text-slate-900 dark:text-white not-italic">Happens Together</span>
+            </h2>
+            <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+              Celebrate the simple moments that turn into lifelong memories. Whether it's a rooftop party or a quiet
+              gathering, everything tastes better when shared with friends and an ice-cold Coca-Cola.
+            </p>
+            <div class="pt-4">
+              <a href="events.html"
+                class="bg-primary text-white hover:bg-red-700 px-10 py-5 rounded-full text-lg font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 shadow-xl shadow-primary/30 inline-block">
+                Celebrate the Moment
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Lineup Section -->
+      <div id="products"
+        class="relative w-full py-24 bg-background-light dark:bg-background-dark overflow-hidden section-anchor">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16 space-y-4">
+            <h2 class="text-4xl md:text-5xl font-black uppercase italic tracking-tighter text-primary">Refresh Your
+              Choices
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">From zero sugar to iconic flavors,
+              there's a Coca-Cola for every taste and every moment.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Card 1: Classic -->
+            <a href="classic.html"
+              class="group bg-white dark:bg-zinc-900 rounded-[2.5rem] p-8 shadow-xl border border-slate-100 dark:border-white/5 transition-all hover:scale-[1.02] hover:shadow-2xl cursor-pointer block">
+              <div
+                class="h-64 mb-8 bg-gradient-to-br from-red-600 to-red-800 rounded-3xl flex items-center justify-center p-8 overflow-hidden relative">
+                <div
+                  class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[length:20px_20px]">
+                </div>
+                <span
+                  class="text-white text-4xl font-black italic -rotate-12 transform group-hover:scale-110 transition-transform duration-500 select-none uppercase">CLASSIC</span>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">Classic Red</h3>
+              <p class="text-slate-500 text-sm mb-6">Original Taste since 1886. Iconic, refreshing, and forever classic.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-xl">$1.99</span>
+                <button
+                  class="bg-slate-100 dark:bg-zinc-800 p-3 rounded-full hover:bg-primary hover:text-white transition-colors relative z-10"
+                  onclick="event.stopPropagation(); event.preventDefault();">
+                  <span class="material-icons-outlined">add</span>
+                </button>
+              </div>
+            </a>
+
+            <!-- Card 2: Zero Sugar -->
+            <a href="zero.html"
+              class="group bg-white dark:bg-zinc-900 rounded-[2.5rem] p-8 shadow-xl border border-slate-100 dark:border-white/5 transition-all hover:scale-[1.02] hover:shadow-2xl cursor-pointer block">
+              <div
+                class="h-64 mb-8 bg-gradient-to-br from-zinc-800 to-black rounded-3xl flex items-center justify-center p-8 overflow-hidden relative border border-red-600/30">
+                <div class="absolute inset-x-0 top-0 h-1 bg-red-600"></div>
+                <span
+                  class="text-white text-4xl font-black italic -rotate-12 transform group-hover:scale-110 transition-transform duration-500 select-none uppercase">ZERO</span>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">Zero Sugar</h3>
+              <p class="text-slate-500 text-sm mb-6">Great taste, zero sugar. The perfect balance for your healthy
+                lifestyle.</p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-xl">$1.99</span>
+                <button
+                  class="bg-slate-100 dark:bg-zinc-800 p-3 rounded-full hover:bg-black hover:text-white transition-colors relative z-10"
+                  onclick="event.stopPropagation(); event.preventDefault();">
+                  <span class="material-icons-outlined">add</span>
+                </button>
+              </div>
+            </a>
+
+            <!-- Card 3: Diet Coke -->
+            <a href="diet.html"
+              class="group bg-white dark:bg-zinc-900 rounded-[2.5rem] p-8 shadow-xl border border-slate-100 dark:border-white/5 transition-all hover:scale-[1.02] hover:shadow-2xl cursor-pointer block">
+              <div
+                class="h-64 mb-8 bg-gradient-to-br from-slate-200 to-slate-400 rounded-3xl flex items-center justify-center p-8 overflow-hidden relative">
+                <div class="absolute inset-x-0 -rotate-45 transform translate-y-4 h-8 bg-red-600/10"></div>
+                <span
+                  class="text-red-600 text-4xl font-black italic -rotate-12 transform group-hover:scale-110 transition-transform duration-500 select-none uppercase">Diet
+                  Coke</span>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">Diet Coke</h3>
+              <p class="text-slate-500 text-sm mb-6">Light, crisp, and refreshing. The original no-calorie choice.</p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-xl">$1.99</span>
+                <button
+                  class="bg-slate-100 dark:bg-zinc-800 p-3 rounded-full hover:bg-slate-500 hover:text-white transition-colors relative z-10"
+                  onclick="event.stopPropagation(); event.preventDefault();">
+                  <span class="material-icons-outlined">add</span>
+                </button>
+              </div>
+            </a>
+
+            <!-- Card 4: Cherry -->
+            <a href="cherry.html"
+              class="group bg-white dark:bg-zinc-900 rounded-[2.5rem] p-8 shadow-xl border border-slate-100 dark:border-white/5 transition-all hover:scale-[1.02] hover:shadow-2xl cursor-pointer block">
+              <div
+                class="h-64 mb-8 bg-gradient-to-br from-purple-800 to-red-900 rounded-3xl flex items-center justify-center p-8 overflow-hidden relative">
+                <div class="absolute top-4 right-4 text-purple-200 opacity-20"><span
+                    class="material-icons-outlined text-6xl">spa</span></div>
+                <span
+                  class="text-white text-4xl font-black italic -rotate-12 transform group-hover:scale-110 transition-transform duration-500 select-none uppercase">CHERRY</span>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">Cherry Coke</h3>
+              <p class="text-slate-500 text-sm mb-6">A twist of wild cherry for a refreshingly unique experience.</p>
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-xl">$2.25</span>
+                <button
+                  class="bg-slate-100 dark:bg-zinc-800 p-3 rounded-full hover:bg-purple-700 hover:text-white transition-colors relative z-10"
+                  onclick="event.stopPropagation(); event.preventDefault();">
+                  <span class="material-icons-outlined">add</span>
+                </button>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sustainability Section -->
+      <div id="sustainability" class="relative w-full py-24 bg-primary overflow-hidden">
+        <div
+          class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-white text-center">
+          <div class="space-y-6 max-w-3xl mx-auto">
+            <div class="inline-flex p-4 bg-white/20 rounded-full mb-4">
+              <span class="material-icons-outlined text-4xl">recycling</span>
+            </div>
+            <h2 class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter">A Better Future</h2>
+            <p class="text-xl md:text-2xl font-medium opacity-90 leading-relaxed">
+              We're committed to creating a World Without Waste. From 100% recyclable packaging to water replenishment,
+              every drink you enjoy supports a cleaner planet.
+            </p>
+            <div class="pt-8 flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="sustainability.html"
+                class="bg-white text-primary hover:bg-slate-100 px-12 py-5 rounded-full text-lg font-bold tracking-widest uppercase transition-all hover:scale-105 active:scale-95 shadow-2xl block">
+                Explore Impact
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heritage Section -->
+      <a href="heritage.html" id="heritage"
+        class="relative w-full py-24 bg-zinc-50 dark:bg-black overflow-hidden border-t border-slate-200 dark:border-white/5 cursor-pointer block group section-anchor">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+          <div class="order-2 lg:order-1 space-y-8">
+            <h2
+              class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+              Our Heritage<br /><span class="text-primary not-italic">Since 1886</span></h2>
+            <p class="text-xl text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+              From the first glass sold in 1886 to the global commercials that defined generations. Explore the magic of
+              our storytelling.
+            </p>
+            <div
+              class="relative aspect-[9/16] max-w-[300px] mx-auto rounded-3xl overflow-hidden shadow-2xl border border-white/10 group-hover:scale-[1.01] transition-transform">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/uNIwYn68Xl8"
+                title="Coca-Cola Heritage Short" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+            <div class="grid grid-cols-2 gap-8 pt-4">
+              <div class="space-y-2">
+                <span class="text-4xl font-black text-primary">135+</span>
+                <p class="text-sm font-bold uppercase tracking-widest opacity-60">Years of History</p>
+              </div>
+              <div class="space-y-2">
+                <span class="text-4xl font-black text-primary">200+</span>
+                <p class="text-sm font-bold uppercase tracking-widest opacity-60">Countries reached</p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="order-1 lg:order-2 relative h-[500px] bg-gradient-to-br from-red-50 to-red-100 dark:from-zinc-900 dark:to-zinc-800 rounded-[3rem] p-12 flex items-center justify-center overflow-hidden transition-transform group-hover:scale-[1.02]">
+            <div
+              class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_#F40009_1px,_transparent_1px)] bg-[length:30px_30px]">
+            </div>
+            <div class="relative w-32 h-96 bg-primary rounded-full blur-3xl opacity-20 animate-pulse"></div>
+            <span class="relative text-primary text-[15rem] font-black italic select-none opacity-20">1886</span>
+            <div
+              class="absolute bottom-12 left-12 right-12 bg-white/40 dark:bg-black/40 blur-backdrop p-6 rounded-2xl border border-white/20">
+              <p class="text-sm font-bold italic text-center uppercase tracking-widest">Click to explore our timeline
+              </p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mixology Section -->
+      <div id="mixology" class="relative w-full py-24 bg-white dark:bg-zinc-950 overflow-hidden section-anchor">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black uppercase italic tracking-tighter text-primary">Elevate the Sip
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-4 text-lg">Creative ways to enjoy your favorite refreshment.
+            </p>
+            <div class="mt-8">
+              <a href="mixology.html"
+                class="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest hover:underline">
+                Explore full recipe book <span class="material-icons-outlined">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+              class="group relative overflow-hidden rounded-[2.5rem] bg-slate-100 dark:bg-zinc-900 p-8 pt-24 hover:shadow-2xl transition-all border border-transparent hover:border-primary/20">
+              <span
+                class="absolute top-8 left-8 material-icons-outlined text-5xl text-primary opacity-20 group-hover:opacity-100 transition-opacity">icecream</span>
+              <h3 class="text-2xl font-black mb-4 italic">The Classic Float</h3>
+              <p class="text-slate-500 mb-6">Vanilla bean ice cream floating in a sea of chilled Coca-Cola. A childhood
+                dream in a glass.</p>
+              <ul class="text-sm space-y-2 text-slate-600 dark:text-slate-400 font-bold uppercase tracking-wide">
+                <li>1. Chilled Glass</li>
+                <li>2. Two Scoops Vanilla</li>
+                <li>3. Pour Slowly</li>
+              </ul>
+            </div>
+
+            <div
+              class="group relative overflow-hidden rounded-[2.5rem] bg-slate-100 dark:bg-zinc-900 p-8 pt-24 hover:shadow-2xl transition-all border border-transparent hover:border-primary/20">
+              <span
+                class="absolute top-8 left-8 material-icons-outlined text-5xl text-primary opacity-20 group-hover:opacity-100 transition-opacity">local_bar</span>
+              <h3 class="text-2xl font-black mb-4 italic">Midnight Cherry</h3>
+              <p class="text-slate-500 mb-6">Cherry Coke with a dash of lime and fresh mint. The ultimate evening
+                refresh.
+              </p>
+              <ul class="text-sm space-y-2 text-slate-600 dark:text-slate-400 font-bold uppercase tracking-wide">
+                <li>1. Muddle Mint</li>
+                <li>2. Add Lime Juice</li>
+                <li>3. Top with Cherry Coke</li>
+              </ul>
+            </div>
+
+            <div
+              class="group relative overflow-hidden rounded-[2.5rem] bg-slate-100 dark:bg-zinc-900 p-8 pt-24 hover:shadow-2xl transition-all border border-transparent hover:border-primary/20">
+              <span
+                class="absolute top-8 left-8 material-icons-outlined text-5xl text-primary opacity-20 group-hover:opacity-100 transition-opacity">filter_vintage</span>
+              <h3 class="text-2xl font-black mb-4 italic">Zero Zest</h3>
+              <p class="text-slate-500 mb-6">Coca-Cola Zero Sugar with ginger and orange peel. Sophisticated and crisp.
+              </p>
+              <ul class="text-sm space-y-2 text-slate-600 dark:text-slate-400 font-bold uppercase tracking-wide">
+                <li>1. Shaved Ginger</li>
+                <li>2. Orange Twist</li>
+                <li>3. Zero Sugar Base</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div id="faq"
+        class="relative w-full py-24 bg-zinc-50 dark:bg-black border-t border-slate-200 dark:border-white/5 section-anchor">
+        <div class="max-w-4xl mx-auto px-6">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black uppercase italic tracking-tighter text-primary">Refreshing FAQ
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-4 text-lg">Curious minds want to know.</p>
+          </div>
+
+          <div class="space-y-6">
+            <div
+              class="bg-white dark:bg-zinc-900 rounded-3xl p-8 shadow-md border border-slate-100 dark:border-white/5">
+              <h4 class="text-xl font-black mb-2 italic">Is Coca-Cola packaging recyclable?</h4>
+              <p class="text-slate-500">Absolutely. 100% of our cans and bottles are recyclable. We're also working
+                towards using at least 50% recycled material in our packaging by 2030.</p>
+            </div>
+            <div
+              class="bg-white dark:bg-zinc-900 rounded-3xl p-8 shadow-md border border-slate-100 dark:border-white/5">
+              <h4 class="text-xl font-black mb-2 italic">What is the difference between Zero Sugar and Diet Coke?</h4>
+              <p class="text-slate-500">Diet Coke has a distinct, lighter taste, while Coca-Cola Zero Sugar is crafted
+                to
+                taste more like the original Coca-Cola Classic, but without the sugar.</p>
+            </div>
+            <div
+              class="bg-white dark:bg-zinc-900 rounded-3xl p-8 shadow-md border border-slate-100 dark:border-white/5">
+              <h4 class="text-xl font-black mb-2 italic">Where can I find limited edition flavors?</h4>
+              <p class="text-slate-500">Our Coca-Cola Creations drops are available at select retailers and via our
+                mobile
+                app for a limited time only! Subscribe to our newsletter to stay updated.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter Section -->
+      <div class="relative w-full py-24 bg-white dark:bg-zinc-950">
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-12">
+          <h2 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white lowercase italic tracking-tighter">
+            join the <span class="text-primary not-italic uppercase">magic</span>
+          </h2>
+          <p class="text-slate-500 dark:text-slate-400 text-lg">Subscribe to get exclusive drops, limited releases, and
+            special event invites.</p>
+          <div
+            class="flex flex-col sm:flex-row gap-4 p-2 bg-slate-100 dark:bg-zinc-900 rounded-[2rem] border border-slate-200 dark:border-white/5">
+            <input type="email" placeholder="Your email address"
+              class="flex-1 bg-transparent border-none px-8 py-4 focus:ring-0 text-lg" required />
+            <button
+              class="bg-primary text-white px-10 py-4 rounded-2xl font-bold uppercase tracking-wider hover:bg-red-700 transition-colors">
+              Subscribe Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Section -->
+      <footer
+        class="w-full pt-24 pb-12 bg-zinc-50 dark:bg-black border-t border-slate-200 dark:border-white/5 space-y-16">
+        <div
+          class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 text-slate-600 dark:text-slate-400">
+          <div class="col-span-2 lg:col-span-2 space-y-8">
+            <h2 class="text-4xl font-black text-primary italic uppercase tracking-tighter">COCACOLA</h2>
+            <p class="max-w-sm text-lg italic">"Refreshing the world, one moment at a time since 1886."</p>
+            <div class="flex gap-6">
+              <span
+                class="material-icons-outlined text-3xl hover:text-primary transition-colors cursor-pointer">facebook</span>
+              <span
+                class="material-icons-outlined text-3xl hover:text-primary transition-colors cursor-pointer">camera_alt</span>
+              <span
+                class="material-icons-outlined text-3xl hover:text-primary transition-colors cursor-pointer">alternate_email</span>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <h4 class="text-slate-900 dark:text-white font-bold text-lg">Product</h4>
+            <ul class="space-y-4">
+              <li class="hover:text-primary cursor-pointer transition-colors">Coca-Cola Classic</li>
+              <li class="hover:text-primary cursor-pointer transition-colors">Zero Sugar</li>
+              <li class="hover:text-primary cursor-pointer transition-colors">Diet Coke</li>
+              <li class="hover:text-primary cursor-pointer transition-colors">Flavors</li>
+            </ul>
+          </div>
+
+          <div class="space-y-6">
+            <h4 class="text-slate-900 dark:text-white font-bold text-lg">Company</h4>
+            <ul class="space-y-4">
+              <li class="hover:text-primary cursor-pointer transition-colors">Our Story</li>
+              <li class="hover:text-primary cursor-pointer transition-colors">Sustainability</li>
+              <li class="hover:text-primary cursor-pointer transition-colors">Careers</li>
+              <li class="hover:text-primary cursor-pointer transition-colors">Investors</li>
+            </ul>
+          </div>
+
+          <div class="space-y-6">
+            <h4 class="text-slate-900 dark:text-white font-bold text-lg">Support</h4>
+            <ul class="space-y-4">
+              <li class="hover:text-primary cursor-pointer transition-colors">Contact Us</li>
+              <li class="hover:text-primary cursor-pointer transition-colors">Help Center</li>
+              <li class="hover:text-primary cursor-pointer transition-colors">Retailers</li>
+              <li class="hover:text-primary cursor-pointer transition-colors">Recycling</li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="max-w-7xl mx-auto px-6 pt-12 border-t border-slate-200 dark:border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-sm opacity-60">
+          <p>© 2026 The Coca-Cola Company. All rights reserved.</p>
+          <div class="flex gap-8">
+            <span class="hover:underline cursor-pointer">Privacy Policy</span>
+            <span class="hover:underline cursor-pointer">Terms of Service</span>
+            <span class="hover:underline cursor-pointer">Cookie Settings</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container" class="fixed top-6 right-6 z-[100] flex flex-col gap-4 pointer-events-none"></div>
+
+    <button
+      class="fixed bottom-4 right-4 bg-white dark:bg-slate-800 p-4 rounded-full shadow-xl border border-slate-200 dark:border-slate-700 z-50 hover:scale-110 transition-transform active:scale-95"
+      onclick="document.documentElement.classList.toggle('dark')">
+      <span class="material-icons-outlined block dark:hidden">dark_mode</span>
+      <span class="material-icons-outlined hidden dark:block">light_mode</span>
+    </button>
+
+    <script>
+      // Toast Notification System
+      function showToast(message, icon = 'shopping_bag') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+
+        toast.className = `
+        bg-white dark:bg-zinc-900 text-slate-900 dark:text-white 
+        px-6 py-4 rounded-2xl shadow-2xl border border-slate-100 dark:border-white/10
+        flex items-center gap-4 min-w-[300px] animate-in slide-in-from-right-full 
+        fade-in duration-300 pointer-events-auto cursor-pointer
+      `;
+
+        toast.innerHTML = `
+        <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+          <span class="material-icons-outlined text-xl">${icon}</span>
+        </div>
+        <p class="font-bold flex-1">${message}</p>
+        <button class="text-slate-400 hover:text-primary transition-colors">
+          <span class="material-icons-outlined text-lg">close</span>
+        </button>
+      `;
+
+        container.appendChild(toast);
+
+        // Auto-remove after 3 seconds
+        const timeout = setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateX(100%)';
+          toast.style.transition = 'all 0.3s ease';
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+
+        // Remove on click
+        toast.onclick = () => {
+          clearTimeout(timeout);
+          toast.remove();
+        };
+      }
+
+      // Initialize Event Listeners
+      document.addEventListener('DOMContentLoaded', () => {
+        // Add to Cart Buttons
+        document.querySelectorAll('button').forEach(btn => {
+          const text = btn.innerText.trim();
+
+          // Cart icons in product cards
+          if (btn.querySelector('.material-icons-outlined')?.innerText === 'add') {
+            btn.addEventListener('click', (e) => {
+              const card = e.target.closest('.group');
+              const productName = card?.querySelector('h3')?.innerText || 'Product';
+              showToast(`${productName} added to cart!`);
+            });
+          }
+
+          // Newsletter
+          if (text === 'SUBSCRIBE NOW') {
+            btn.addEventListener('click', (e) => {
+              const input = e.target.previousElementSibling;
+              if (input?.value && input.value.includes('@')) {
+                showToast('Thank you for joining the magic!', 'celebration');
+                input.value = '';
+              } else {
+                showToast('Please enter a valid email.', 'error_outline');
+              }
+            });
+          }
+
+          // Other action buttons
+          if (text === 'CELEBRATE THE MOMENT') {
+            btn.addEventListener('click', () => {
+              showToast('Event details coming soon!', 'calendar_today');
+            });
+          }
+
+          if (text === 'LEARN ABOUT OUR IMPACT') {
+            btn.addEventListener('click', () => {
+              showToast('Opening sustainability report...', 'eco');
+            });
+          }
+        });
+
+        // Footer and Social
+        document.querySelectorAll('footer ul li, footer .flex.gap-6 span').forEach(item => {
+          item.addEventListener('click', () => {
+            showToast(`Feature coming soon: ${item.innerText || 'Social'}`, 'info');
+          });
+        });
+
+        // Favorites Toggle (Hero)
+        document.querySelectorAll('button span').forEach(span => {
+          if (span.innerText === 'favorite_border' || span.innerText === 'favorite') {
+            span.parentElement.addEventListener('click', () => {
+              const isFav = span.innerText === 'favorite';
+              span.innerText = isFav ? 'favorite_border' : 'favorite';
+              span.style.color = isFav ? '' : '#F40009';
+              showToast(isFav ? 'Removed from favorites' : 'Added to favorites!', isFav ? 'favorite_border' : 'favorite');
+            });
+          }
+        });
+
+        // Back button
+        document.querySelectorAll('button span').forEach(span => {
+          if (span.innerText === 'arrow_back_ios_new') {
+            span.parentElement.addEventListener('click', () => {
+              window.history.back();
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+
+  </html>

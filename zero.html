@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Coca-Cola Zero Sugar | Real Taste, No Calories</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { primary: "#F40009", background: { light: "#F8F9FA", dark: "#0F0F0F" } },
+                    fontFamily: { display: ["Plus Jakarta Sans", "sans-serif"] }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .blur-backdrop {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-zinc-950 text-slate-900 dark:text-slate-100">
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl z-[100] transition-all duration-500">
+        <div
+            class="bg-white/70 dark:bg-black/70 blur-backdrop border border-white/20 dark:border-white/10 rounded-full px-6 py-3 flex items-center justify-between shadow-2xl">
+            <a href="code.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-primary transition-colors">
+                    <span class="material-icons-outlined text-white text-sm">arrow_back</span>
+                </div>
+                <span
+                    class="text-lg font-black italic tracking-tighter uppercase text-white group-hover:text-primary transition-colors">Back</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="code.html#products"
+                    class="text-xs font-bold uppercase tracking-widest text-white/80 hover:text-white transition-colors">Products</a>
+                <a href="code.html#heritage"
+                    class="text-xs font-bold uppercase tracking-widest text-white/80 hover:text-white transition-colors">Heritage</a>
+                <a href="code.html#sustainability"
+                    class="text-xs font-bold uppercase tracking-widest text-white/80 hover:text-white transition-colors">Impact</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="showToast('Added to Cart!')"
+                    class="bg-white text-primary p-2 rounded-full hover:scale-105 transition-transform">
+                    <span class="material-icons-outlined text-xl">shopping_bag</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="relative h-[70vh] w-full overflow-hidden flex items-center justify-center bg-zinc-950">
+            <div class="absolute inset-0 border-b-[20px] border-primary"></div>
+            <div class="relative z-10 text-center space-y-4">
+                <span
+                    class="text-white text-[12vw] font-black italic tracking-tighter mix-blend-overlay opacity-80 uppercase select-none">Zero</span>
+                <p class="text-white/90 text-xl font-bold tracking-[0.3em] uppercase">Sugar • Calories</p>
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-6 py-24 space-y-20">
+            <div class="space-y-8">
+                <h1
+                    class="text-5xl md:text-7xl font-black italic tracking-tighter text-slate-900 dark:text-white uppercase">
+                    Real Taste. <span class="text-primary italic">Zero</span></h1>
+                <p class="text-2xl text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Coca-Cola Zero Sugar is the perfect match for those who want the classic Coca-Cola taste without any
+                    of the sugar or calories. It's the ultimate achievement in refreshment science.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div
+                    class="bg-zinc-50 dark:bg-zinc-900 p-10 rounded-[3rem] border border-slate-100 dark:border-white/5">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="material-icons-outlined text-primary">analytics</span>
+                        Nutrition Facts
+                    </h3>
+                    <ul class="space-y-4 text-lg">
+                        <li class="flex justify-between border-b border-slate-200 dark:border-white/5 pb-2">
+                            <span class="opacity-60">Serving Size</span>
+                            <span class="font-bold">12 fl oz (355 mL)</span>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-200 dark:border-white/5 pb-2">
+                            <span class="opacity-60">Calories</span>
+                            <span class="font-bold">0</span>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-200 dark:border-white/5 pb-2">
+                            <span class="opacity-60">Total Sugars</span>
+                            <span class="font-bold">0g</span>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-200 dark:border-white/5 pb-2">
+                            <span class="opacity-60">Sodium</span>
+                            <span class="font-bold">40mg</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-zinc-900 text-white p-10 rounded-[3rem] shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary blur-[80px] opacity-40"></div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="material-icons-outlined text-primary">verified</span>
+                        Quality Guarantee
+                    </h3>
+                    <p class="text-lg opacity-90 leading-relaxed italic">
+                        "We've spent years perfecting the Zero Sugar blend to ensure it mirrors the iconic flavor of the
+                        original Coca-Cola as closely as possible."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12 border-t border-slate-100 dark:border-white/5 text-center opacity-40 text-sm">
+        <p>© 2026 The Coca-Cola Company. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>
